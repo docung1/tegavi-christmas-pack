@@ -1,0 +1,35 @@
+name: Publish WaterMedia YouTube fix
+
+on:
+  push:
+    paths:
+      - watermedia_youtube_plugin-2.1.3-np0263.jar.b64
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode and verify the JAR
+        shell: bash
+        run: |
+          base64 --decode watermedia_youtube_plugin-2.1.3-np0263.jar.b64 > watermedia_youtube_plugin-2.1.3-np0263.jar
+          test -s watermedia_youtube_plugin-2.1.3-np0263.jar
+          echo "D4C08D1D4D4B2C3178FC66476DBCF40E584F809F0B16C7D919F7BCB6ABB6D2C5  watermedia_youtube_plugin-2.1.3-np0263.jar" | sha256sum --check
+          test "$(stat -c%s watermedia_youtube_plugin-2.1.3-np0263.jar)" = "3856235"
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="watermedia-youtube-fix-2.1.3"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" \
+            --title "WaterMedia YouTube fix 2.1.3 (Fabric 1.20.1)" \
+            --notes "Fabric addon built from WaterMedia Platform Extension 2.1.2 with NewPipe Extractor 0.26.3. Tested against the Tegavi YouTube URL. Requires WATERMeDIA 2.1.37+."
+          gh release upload "$tag" watermedia_youtube_plugin-2.1.3-np0263.jar --clobber
