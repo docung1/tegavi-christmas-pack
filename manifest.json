@@ -15,6 +15,12 @@
       "url": "https://cdn.modrinth.com/data/P0w3IrnX/versions/rDtJujm2/watermedia_youtube_plugin-2.1.2.jar",
       "sha256": "95c2841103b4d1e0c222f29b49d9500c0d5306772aa18c6eb11925be6ff7507e",
       "size": 3830072
+    },
+    {
+      "filename": "tegavi-desired-servers-1.2.1.jar",
+      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-desired-servers-1.2.1.jar",
+      "sha256": "008d9206ccb71047c6aa53cb99cc8e1fddaf87900a355198bfbf92189170c3ba",
+      "size": 18309
     }
   ],
   "remove_mods": []
