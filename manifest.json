@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.2",
+  "pack_version": "1.0.3",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -27,6 +27,12 @@
       "url": "https://github.com/docung1/tegavi-christmas-pack/releases/download/waterframes-entityculling-fix-1.0.0/tegavi-waterframes-entityculling-fix-1.0.0.jar",
       "sha256": "b8b0f1e4b3e84fdf30c8eae08afd292bf6883b005576598dfa4b1375cc7ae765",
       "size": 4477
+    },
+    {
+      "filename": "watermedia-2.1.37.jar",
+      "url": "https://github.com/docung1/tegavi-christmas-pack/releases/download/watermedia-audio-slave-fix-2.1.37/watermedia-2.1.37.jar",
+      "sha256": "81c8bba130ccd055a092c1f3d6c31c2c22b779353a4c12be69b6fc5c16c4d344",
+      "size": 37046579
     }
   ],
   "remove_mods": [
