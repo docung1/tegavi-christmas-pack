@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tegavi_signfix",
+  "version": "1.0.0",
+  "name": "Tegavi Sign Text Fix",
+  "description": "Disables the Enhanced Block Entities enhanced sign renderer before client mod initialization.",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "com.tegavi.signfix.SignConfigFix"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1"
+  },
+  "suggests": {
+    "enhancedblockentities": "*"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.6",
+  "pack_version": "1.0.7",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -45,6 +45,12 @@
       "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/u5T0ji6n/voicechat-fabric-1.20.1-2.6.22.jar",
       "sha256": "6a595ad90c3ab2cc9dfd25443aa404a7d18e91f84658d67123642de959c7f7a9",
       "size": 5279173
+    },
+    {
+      "filename": "tegavi-sign-text-fix-1.0.0.jar",
+      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-sign-text-fix-1.0.0.jar",
+      "sha256": "7d6cdd0b1b0a69f3c6a4bfe4928671168e1c865435941ac8655dae7be634ef7e",
+      "size": 2486
     }
   ],
   "remove_mods": [
