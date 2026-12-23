@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "tegavi_waterframes_entityculling_fix",
+  "version": "1.0.0",
+  "name": "Tegavi WaterFrames EntityCulling Fix",
+  "description": "Keeps WaterFrames display block entities visible to EntityCulling without disabling other culling.",
+  "environment": "client",
+  "authors": ["Tegavi"],
+  "entrypoints": {
+    "preLaunch": [
+      "com.tegavi.compat.WaterFramesEntityCullingFix"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1"
+  }
+}
