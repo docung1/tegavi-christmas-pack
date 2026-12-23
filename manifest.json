@@ -1,8 +1,8 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.1",
-  "news": "СРЯДА 17:00 СТАРТ",
+  "pack_version": "1.0.2",
+  "news": "WaterFrames display fix and EntityCulling compatibility update",
   "mods": [
     {
       "filename": "appleskin-fabric-mc1.20.1-2.5.2.jar",
@@ -21,10 +21,17 @@
       "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-desired-servers-1.2.1.jar",
       "sha256": "008d9206ccb71047c6aa53cb99cc8e1fddaf87900a355198bfbf92189170c3ba",
       "size": 18309
+    },
+    {
+      "filename": "tegavi-waterframes-entityculling-fix-1.0.0.jar",
+      "url": "https://github.com/docung1/tegavi-christmas-pack/releases/download/waterframes-entityculling-fix-1.0.0/tegavi-waterframes-entityculling-fix-1.0.0.jar",
+      "sha256": "b8b0f1e4b3e84fdf30c8eae08afd292bf6883b005576598dfa4b1375cc7ae765",
+      "size": 4477
     }
   ],
   "remove_mods": [
     "BadOptimizations-3.0.1-1.20.1.jar",
-    "watermedia_youtube_plugin-2.1.2.jar"
+    "watermedia_youtube_plugin-2.1.2.jar",
+    "fabric-api-0.92.12+1.20.1.jar"
   ]
 }
