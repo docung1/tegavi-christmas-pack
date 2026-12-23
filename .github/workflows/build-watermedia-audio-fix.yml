@@ -1,0 +1,142 @@
+name: Publish WaterMedia 2.1.37 audio fix
+
+on:
+  push:
+    paths:
+      - 'watermedia-audio-fix/**'
+      - '.github/workflows/build-watermedia-audio-fix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify official WaterMedia 2.1.37
+        shell: bash
+        run: |
+          curl -fL --retry 3 \
+            'https://cdn.modrinth.com/data/G922NeHS/versions/fB0LmHnR/watermedia-2.1.37.jar' \
+            -o watermedia-original.jar
+          echo 'd2bdadbb352c415e04aecf130759949f1081f8f410a4019b3b885a4e05a6ce9f6144dfb7c707685dad0f9b26c04e4a26dff5c3897d057b96cf4cec1384a148bb  watermedia-original.jar' | sha512sum --check
+          test "$(stat -c '%s' watermedia-original.jar)" = '37046674'
+
+      - name: Apply the audio-slave fix
+        shell: bash
+        run: |
+          mkdir -p patch/org/watermedia/api/player/videolan
+          base64 --decode watermedia-audio-fix/BasePlayer.class.b64 > patch/org/watermedia/api/player/videolan/BasePlayer.class
+          base64 --decode 'watermedia-audio-fix/BasePlayer$WaterMediaPlayerEventListener.class.b64' > 'patch/org/watermedia/api/player/videolan/BasePlayer$WaterMediaPlayerEventListener.class'
+
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          original = Path("watermedia-original.jar")
+          output = Path("watermedia-2.1.37.jar")
+          patch_root = Path("patch")
+
+          replacements = {
+              "org/watermedia/api/player/videolan/BasePlayer.class":
+                  patch_root / "org/watermedia/api/player/videolan/BasePlayer.class",
+              "org/watermedia/api/player/videolan/BasePlayer$WaterMediaPlayerEventListener.class":
+                  patch_root / "org/watermedia/api/player/videolan/BasePlayer$WaterMediaPlayerEventListener.class",
+          }
+
+          with ZipFile(original, "r") as source, ZipFile(output, "w") as target:
+              seen = set()
+              for entry in source.infolist():
+                  data = source.read(entry.filename)
+                  replacement = replacements.get(entry.filename)
+                  if replacement is not None:
+                      data = replacement.read_bytes()
+                      seen.add(entry.filename)
+                  target.writestr(entry, data)
+
+          if seen != set(replacements):
+              raise SystemExit(f"Patch did not replace every required class: {seen}")
+
+          with ZipFile(output, "r") as check:
+              bad = check.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt JAR entry: {bad}")
+              names = check.namelist()
+              if len(names) != len(set(names)):
+                  raise SystemExit("Duplicate ZIP entries detected")
+              metadata = check.read("fabric.mod.json").decode("utf-8")
+              if '"id":"watermedia"' not in metadata.replace(" ", ""):
+                  raise SystemExit("Unexpected mod metadata")
+
+          print(f"Patched {output.stat().st_size} bytes successfully")
+          PY
+
+      - name: Calculate SHA-256
+        id: artifact
+        shell: bash
+        run: |
+          echo "sha256=$(sha256sum watermedia-2.1.37.jar | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          echo "size=$(stat -c '%s' watermedia-2.1.37.jar)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish patched JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="watermedia-audio-slave-fix-2.1.37"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" \
+            --title "WaterMedia 2.1.37 audio-slave fix for Tegavi" \
+            --notes "Non-commercial Tegavi modpack compatibility build. Restores WaterMedia's resolved external audio URL handling by attaching the audio stream as a highest-priority VLC audio slave. Based on official WATERMeDIA 2.1.37. Copyright SrRapero720 (https://github.com/SrRapero720)."
+          gh release upload "$tag" watermedia-2.1.37.jar --clobber
+
+      - name: Update launcher manifest
+        env:
+          SHA256: ${{ steps.artifact.outputs.sha256 }}
+          FILE_SIZE: ${{ steps.artifact.outputs.size }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          path = "manifest.json"
+          filename = "watermedia-2.1.37.jar"
+          tag = "watermedia-audio-slave-fix-2.1.37"
+          replacement = {
+              "filename": filename,
+              "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/{filename}",
+              "sha256": os.environ["SHA256"],
+              "size": int(os.environ["FILE_SIZE"])
+          }
+
+          with open(path, "r", encoding="utf-8") as file:
+              manifest = json.load(file)
+
+          mods = manifest.setdefault("mods", [])
+          found = False
+          for index, item in enumerate(mods):
+              if item.get("filename") == filename:
+                  mods[index] = replacement
+                  found = True
+                  break
+          if not found:
+              mods.append(replacement)
+
+          manifest["pack_version"] = "1.0.3"
+
+          with open(path, "w", encoding="utf-8", newline="\n") as file:
+              json.dump(manifest, file, ensure_ascii=False, indent=2)
+              file.write("\n")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish WaterMedia audio compatibility update"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
