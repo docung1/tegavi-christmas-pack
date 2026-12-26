@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.10",
+  "pack_version": "1.0.11",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -57,6 +57,12 @@
       "url": "https://cdn.modrinth.com/data/Gc56DHid/versions/EFH2Xt0X/extra_thicc_packets-1.0.jar",
       "sha256": "80ec0a7056b77fb1e0001a015a7d31374eee670ef4478aad26954d81b83b55f5",
       "size": 7188
+    },
+    {
+      "filename": "euro-2.0.0.jar",
+      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/euro-2.0.0.jar",
+      "sha256": "ef67f2ad0aa4ee6378afd70b4f990196f82c102ba775a05f6a44a413fb275ffd",
+      "size": 2091966
     }
   ],
   "remove_mods": [
