@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.8",
+  "pack_version": "1.0.9",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -57,6 +57,12 @@
       "url": "https://github.com/Fi3w0/Fiw-Anticheat/releases/download/v2.2.1/fiw-anticheat-fabric-1.20.1-2.2.1.jar",
       "sha256": "756b8db1230c91adf4ad2b47536ce70ce40232e0d6cc1e645cda4f576575c95e",
       "size": 3162981
+    },
+    {
+      "filename": "extra_thicc_packets-1.0.jar",
+      "url": "https://cdn.modrinth.com/data/Gc56DHid/versions/EFH2Xt0X/extra_thicc_packets-1.0.jar",
+      "sha256": "80ec0a7056b77fb1e0001a015a7d31374eee670ef4478aad26954d81b83b55f5",
+      "size": 7188
     }
   ],
   "remove_mods": [
