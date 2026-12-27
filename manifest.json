@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.11",
+  "pack_version": "1.0.12",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -63,6 +63,30 @@
       "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/euro-2.0.0.jar",
       "sha256": "ef67f2ad0aa4ee6378afd70b4f990196f82c102ba775a05f6a44a413fb275ffd",
       "size": 2091966
+    },
+    {
+      "filename": "onuments-survutils-1.20.1.jar",
+      "url": "https://www.curseforge.com/api/v1/mods/1658476/files/8679064/download",
+      "sha256": "8A10E880ED72F15EBDAC21899637FC0C105F4FEC657AAC6E49D1F4DAE067C78F",
+      "size": 169797
+    },
+    {
+      "filename": "ThirstWasTaken2-1.13.0+1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/juge6qKH/versions/z0RLBKTC/ThirstWasTaken2-1.13.0%2B1.20.1.jar",
+      "sha256": "3616C51BC09F5D85DFC7374D9935CF07415719BBF8A0393AD6C05AE906937BFF",
+      "size": 689458
+    },
+    {
+      "filename": "tonicore-fabric-1.20.1-1.1.4.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10340/873/tonicore-fabric-1.20.1-1.1.4.jar",
+      "sha256": "059A437B0454408A531AF8F47A68B746995DCE813BBB98AAFB750619A1DB86CC",
+      "size": 112454
+    },
+    {
+      "filename": "cameramonitoring-fabric-1.20.1-1.8.2.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10486/204/cameramonitoring-fabric-1.20.1-1.8.2.jar",
+      "sha256": "B34FE21D54EAB43E0E5E579CA2FE1F0D2974861A0127A12644B19C89AA04E5E0",
+      "size": 890056
     }
   ],
   "remove_mods": [
