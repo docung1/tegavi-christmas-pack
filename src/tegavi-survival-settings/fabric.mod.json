@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tegavi_survival_settings",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Tegavi Survival Settings",
   "environment": "client",
   "entrypoints": {
@@ -13,6 +13,7 @@
     "fabricloader": ">=0.15.0",
     "minecraft": "1.20.1",
     "onuments_survutils": "1.20.1",
-    "thirstwastaken2": "*"
+    "thirstwastaken2": "*",
+    "fabric-lifecycle-events-v1": "*"
   }
 }

@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.13",
+  "pack_version": "1.0.14",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -95,10 +95,10 @@
       "size": 4995865
     },
     {
-      "filename": "tegavi-survival-settings-1.0.0.jar",
-      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-survival-settings-1.0.0.jar",
-      "sha256": "f4401cd2a54e618531d4484822559097827e3274db34d0d48acbb8f378ff6cbf",
-      "size": 1491
+      "filename": "tegavi-survival-settings-1.0.1.jar",
+      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-survival-settings-1.0.1.jar",
+      "sha256": "beb0d0cd47fbd381c233467e6a3b9ed8356a83469d316c7cdc940c4b55f3031c",
+      "size": 2698
     },
     {
       "filename": "tegavi-sc-tooltips-1.0.0.jar",
@@ -199,6 +199,7 @@
     "voicechat-fabric-1.20.1-2.6.6.jar",
     "voicechat-fabric-1.20.1-2.6.7.jar",
     "voicechat-fabric-1.20.1-2.6.9.jar",
-    "fiw-anticheat-fabric-1.20.1-2.2.1.jar"
+    "fiw-anticheat-fabric-1.20.1-2.2.1.jar",
+    "tegavi-survival-settings-1.0.0.jar"
   ]
 }
