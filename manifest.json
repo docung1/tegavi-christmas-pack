@@ -1,7 +1,7 @@
 {
   "launcher_version": "1.0.0",
   "launcher_url": "",
-  "pack_version": "1.0.12",
+  "pack_version": "1.0.13",
   "news": "СРЯДА 17:00 СТАРТ",
   "mods": [
     {
@@ -87,6 +87,18 @@
       "url": "https://mediafilez.forgecdn.net/files/10486/204/cameramonitoring-fabric-1.20.1-1.8.2.jar",
       "sha256": "B34FE21D54EAB43E0E5E579CA2FE1F0D2974861A0127A12644B19C89AA04E5E0",
       "size": 890056
+    },
+    {
+      "filename": "SecurityCraft-1.20.1-1.10.2.1.jar",
+      "url": "https://www.curseforge.com/api/v1/mods/64760/files/8336490/download",
+      "sha256": "f7c637b291cccd2c4a4f94048a6d08a48065c0618fec03043d6f9e15af27948a",
+      "size": 4995865
+    },
+    {
+      "filename": "tegavi-survival-settings-1.0.0.jar",
+      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-survival-settings-1.0.0.jar",
+      "sha256": "f4401cd2a54e618531d4484822559097827e3274db34d0d48acbb8f378ff6cbf",
+      "size": 1491
     }
   ],
   "remove_mods": [
