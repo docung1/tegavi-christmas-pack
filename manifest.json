@@ -99,6 +99,12 @@
       "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-survival-settings-1.0.0.jar",
       "sha256": "f4401cd2a54e618531d4484822559097827e3274db34d0d48acbb8f378ff6cbf",
       "size": 1491
+    },
+    {
+      "filename": "tegavi-sc-tooltips-1.0.0.jar",
+      "url": "https://raw.githubusercontent.com/docung1/tegavi-christmas-pack/main/tegavi-sc-tooltips-1.0.0.jar",
+      "sha256": "b6c3e84814649dca9f44ec2a4f0f69d0f3654230389f9cfa289fcba77ffef0e5",
+      "size": 2298
     }
   ],
   "remove_mods": [
